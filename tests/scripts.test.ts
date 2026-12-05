@@ -133,7 +133,7 @@ test('on DDEV the build serves the pages of the version asked for with DDEV\'s w
     assert.match(calls, new RegExp(`ddev config --project-type=php --docroot=${version === '0.9' ? 'site/0\\.9' : 'site'} --project-name=site1 --omit-containers=db --nodejs-version=24 --auto`));
     assert.match(calls, /git -c advice\.detachedHead=false clone --quiet --depth 1 --branch '2\.0\.x' 'https:\/\/example\.com\/pack\.git'/);
     assert.match(calls, /cp -a \/tmp\/components-demo\/demo-site\/\. \/var\/www\/html\/site\//);
-    assert.match(calls, /^rt_memory web 384m$/m, 'DDEV\'s web container is capped');
+    assert.match(calls, /^rt_memory web 1280m$/m, 'DDEV\'s web container is capped');
     assert.doesNotMatch(calls, /rt_stack|rt_serve|rt_claim|rt_memory mail/, 'DDEV needs no stack of the runtime layer, and has no mail service of its own to cap');
     assert.match(calls, /^ddev stop$/m, 'without --install the site is ready and stopped');
     assert.match(fs.readFileSync(path.join(root, 'dev', 'site1', '.ddev', 'config.bulma.yaml'), 'utf8'), new RegExp(`^# version: ${version.replace('.', '\\.')}$`, 'm'));

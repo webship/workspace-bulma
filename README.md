@@ -110,9 +110,9 @@ measured while the step pack's whole suite ran against it:
 
 | Runtime | Container | Cap | Peak measured |
 | --- | --- | --- | --- |
-| DDEV | web (nginx, the clone of the demo) | 384m | see below |
-| Docker Compose, Podman, Kubernetes | web (the static server, the clone) | 192m | see below |
-| Docker Compose, Podman | mail (the stack's mail catcher; a static site sends none) | 128m | see below |
+| DDEV | web (nginx, the clone of the demo, and the testing stack: on DDEV `cmd-tools-testing.sh` installs webship-js and runs its browser in this container) | 1280m | 1050 MiB with the testing setup and a run of the first feature; the site alone, 49 MiB of anonymous memory (the rest is file cache) |
+| Docker Compose, Podman, Kubernetes | web (the static server, the clone) | 192m | 86 MiB on Docker, 65 MiB on Podman, 125 MiB on Kubernetes (kind) |
+| Docker Compose, Podman, Kubernetes | mail (the stack's mail catcher; a static site sends none) | 128m | 42 MiB on Docker, 37 MiB on Podman, 32 MiB on Kubernetes (kind) |
 
 A `memory:` in `core/config/plugin.bulma.settings.yml` (`web=512m`, say) wins over these.
 

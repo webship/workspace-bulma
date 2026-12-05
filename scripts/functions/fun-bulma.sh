@@ -43,10 +43,12 @@ readonly BULMA_PORT='8080';
 readonly BULMA_RUNTIMES='ddev docker podman kubernetes';
 
 # The memory limits of the site's containers, through the core's runtime layer (rt_memory, core 1.0.60), from the peaks
-# measured under the step pack's suite: DDEV's web container (nginx, PHP-FPM unused, the clone of the demo), the
-# stack's web container elsewhere (the static server and the clone), and the stack's mail catcher off DDEV (a static
-# site sends no mail). A person's `memory:` in core/config/plugin.bulma.settings.yml wins.
-readonly BULMA_DDEV_MEMORY='384m';
+# measured under the step pack's suite: DDEV's web container (nginx, the clone of the demo, and on DDEV the testing
+# stack too: cmd-tools-testing.sh installs webship-js and runs its browser in the web container, 1050 MiB at its peak),
+# the stack's web container elsewhere (the static server and the clone; the suite runs in the core's tests container
+# there), and the stack's mail catcher off DDEV (a static site sends no mail). A person's `memory:` in
+# core/config/plugin.bulma.settings.yml wins.
+readonly BULMA_DDEV_MEMORY='1280m';
 readonly BULMA_WEB_MEMORY='192m';
 readonly BULMA_MAIL_MEMORY='128m';
 
@@ -145,8 +147,15 @@ function bulma_get_site() {
   local project_path="$1" version="$2" source="$3" ref="$4" docroot ;
   docroot="$(bulma_docroot "${version}")" ;
   echo "Getting the demo site: ${source}${ref:+ at ${ref}}" ;
-  ddev exec "rm -rf /tmp/components-demo && git -c advice.detachedHead=false clone --quiet --depth 1 ${ref:+--branch '${ref}'} '${source}' /tmp/components-demo" < /dev/null \
-    || { echo "The demo site could not be cloned from ${source}${ref:+ at ${ref}}." ; return 1 ; } ;
+  # Five tries, ten seconds apart: a container that has just started may not resolve names yet (a Kubernetes node
+  # whose DNS is still coming up after it started).
+  local try ;
+  for try in 1 2 3 4 5 ; do
+    ddev exec "rm -rf /tmp/components-demo && git -c advice.detachedHead=false clone --quiet --depth 1 ${ref:+--branch '${ref}'} '${source}' /tmp/components-demo" < /dev/null && break ;
+    [ "${try}" = 5 ] && { echo "The demo site could not be cloned from ${source}${ref:+ at ${ref}}." ; return 1 ; } ;
+    echo "The clone failed (try ${try} of 5); trying again in ten seconds." ;
+    sleep 10 ;
+  done
   ddev exec "test -f /tmp/components-demo/demo-site/index.html && mkdir -p ${BULMA_IN_CONTAINER}/${BULMA_SITE} && cp -a /tmp/components-demo/demo-site/. ${BULMA_IN_CONTAINER}/${BULMA_SITE}/ && rm -rf ${BULMA_IN_CONTAINER}/${BULMA_SITE}/.ddev /tmp/components-demo" < /dev/null \
     || { echo "${source} has no demo-site/ folder with an index.html." ; return 1 ; } ;
   if [ ! -f "${project_path}/${docroot}/index.html" ] ; then
