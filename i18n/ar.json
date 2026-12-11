@@ -1,0 +1,10 @@
+{
+  "--add-steps bulma` adds the pack beside the platform's own. The pack": "--add-steps bulma` يضيف الحزمة إلى جانب حزمة المنصة نفسها. الحزمة",
+  "--install` from a sites folder": "--install` من مجلد مواقع",
+  "@webship-js/bulma-steps in a container, with `bash cmd-bulma-project.sh": "@webship-js/bulma-steps في حاوية، بالأمر `bash cmd-bulma-project.sh",
+  "` sets up webship-js with the step pack on such a site; on any other project whose theme": "` يُعدّ webship-js مع حزمة الخطوات على موقع كهذا؛ وعلى أي مشروع آخر سمته",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "its burger, tabs, notifications and messages, form states, the file input, pagination, loading) at https://": "قائمة البرغر، والتبويبات، والإشعارات والرسائل، وحالات النماذج، وحقل الملف، وترقيم الصفحات، والتحميل) على https://",
+  "uses Bulma, `bash cmd-tools-testing.sh": "تستخدم Bulma، `bash cmd-tools-testing.sh",
+  "Bulma": "Bulma"
+}
