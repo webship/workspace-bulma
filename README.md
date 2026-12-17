@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-bulma
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-bulma) · [GitHub](https://github.com/webship/workspace-bulma) · [Issues](https://github.com/webship/workspace-bulma/issues) · [Releases](https://github.com/webship/workspace-bulma/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/bulma) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Bulma for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that
 serves the components demo site of the [Bulma step pack](https://github.com/webship/bulma-steps) in
 a container (a page for every component that moves, with Bulma's own style sheet and the page's
@@ -26,7 +30,7 @@ The plugin is made from the Bootstrap plugin,
 site on the other runtimes the way the static-site plugins do
 ([`@webship.co/workspace-jekyll`](https://github.com/webship/workspace-jekyll)).
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -35,6 +39,8 @@ bash core/scripts/plugins.sh --activate bulma --with-needs    # plugins.bulma in
 bash core/scripts/plugins.sh --install bulma                  # the builder, functions, args, AI items
 bash core/scripts/plugins.sh --configure bulma                # nothing to configure: it has no settings of its own
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require bulma --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -115,6 +121,10 @@ measured while the step pack's whole suite ran against it:
 | Docker Compose, Podman, Kubernetes | mail (the stack's mail catcher; a static site sends none) | 128m | 42 MiB on Docker, 37 MiB on Podman, 32 MiB on Kubernetes (kind) |
 
 A `memory:` in `core/config/plugin.bulma.settings.yml` (`web=512m`, say) wins over these.
+
+## Users and roles
+
+None: the sites this covers have no sign-in, so no account is needed.
 
 ## The commands
 
